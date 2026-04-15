@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API</title>
+</head>
+<body>
+    <h2>Reg</h2>
+    <input id="name" placeholder="Na" value="t">
+    <input id="email" placeholder="Email" value="test@test.com">
+    <input id="password" placeholder="pas" value="123456">
+    <button onclick="register()">Reg</button>
+    
+    <h2>Vhod</h2>
+    <input id="loginEmail" placeholder="Email" value="test@test.com">
+    <input id="loginPassword" placeholder="ps" value="123456">
+    <button onclick="login()">Enter</button>
+    
+    <pre id="result"></pre>
+    
+    <script>
+        async function register() {
+            const response = await fetch('http://localhost/api/auth/register.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    name: document.getElementById('name').value,
+                    email: document.getElementById('email').value,
+                    password: document.getElementById('password').value
+                })
+            });
+            const data = await response.json();
+            document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+        }
+        
+        async function login() {
+            const response = await fetch('http://localhost/api/auth/login.php', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    email: document.getElementById('loginEmail').value,
+                    password: document.getElementById('loginPassword').value
+                })
+            });
+            const data = await response.json();
+            document.getElementById('result').textContent = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+</html>

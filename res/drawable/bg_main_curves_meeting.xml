@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <solid android:color="#F6FAF7" />
+        </shape>
+    </item>
+
+    <item
+        android:drawable="@drawable/ic_dumbell_faded"
+        android:gravity="top|end"
+        android:top="-40dp"
+        android:right="-60dp" />
+
+    <item
+        android:drawable="@drawable/ic_dumbell_faded"
+        android:gravity="bottom|start"
+        android:bottom="-30dp"
+        android:left="-50dp" />
+
+</layer-list>
