@@ -1,0 +1,4 @@
+# Copy this file to gradle.properties and fill values.
+YANDEX_OAUTH_CLIENT_ID=YOUR_YANDEX_CLIENT_ID
+YANDEX_OAUTH_REDIRECT_URI=ru.katushka.traintogether://oauth
+
